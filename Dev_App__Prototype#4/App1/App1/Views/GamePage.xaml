@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="App1.Views.GamePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App1.Views"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:controls="using:App1.Controls">
+
+    <Grid Padding="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Difficulty and Start -->
+        <StackPanel Spacing="12">
+            <TextBlock Text="Difficulté" Style="{StaticResource SubtitleTextBlockStyle}"/>
+            <RadioButtons x:Name="DifficultySelector" SelectionChanged="OnDifficultyChanged">
+                <x:String>Facile (2x2)</x:String>
+                <x:String>Moyen (3x3)</x:String>
+                <x:String>Difficile (4x4)</x:String>
+            </RadioButtons>
+            <Button Content="Commencer la partie" Click="OnStartClick"/>
+
+            <StackPanel Margin="0,24,0,0">
+                <TextBlock Text="Minuteur" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <TextBlock x:Name="TimerText" Text="00:00" FontSize="28"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Center: Sudoku board placeholder -->
+        <Border Grid.Column="1" Margin="20,0" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="8" Padding="12">
+            <controls:SudokuBoard x:Name="Board" />
+        </Border>
+
+        <!-- Right: Leaderboard -->
+        <StackPanel Grid.Column="2" Spacing="8">
+            <TextBlock Text="Classement (Aujourd'hui)" Style="{StaticResource SubtitleTextBlockStyle}"/>
+            <ListView x:Name="LeaderboardList">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="{Binding Username}" Width="160"/>
+                            <TextBlock Text="{Binding Elapsed}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+    </Grid>
+</Page>
+
+
+
